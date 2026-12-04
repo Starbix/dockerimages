@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-FROM alpine:3.24 AS builder
+FROM alpine:3.25 AS builder
 
 # Build arguments
 ARG BUILD_CORES
@@ -178,7 +178,7 @@ RUN NB_CORES=${BUILD_CORES:-$(getconf _NPROCESSORS_CONF)} \
     && make install
 
 # Production stage
-FROM alpine:3.24
+FROM alpine:3.25
 
 # Re-declare build args for use in this stage (defaults do not carry across stages)
 ARG MODSECURITY_VERSION=3.0.17
