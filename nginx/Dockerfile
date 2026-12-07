@@ -1,11 +1,11 @@
 # syntax=docker/dockerfile:1
 
-FROM alpine:3.24 AS builder
+FROM alpine:3.25 AS builder
 
 # Build arguments
 ARG BUILD_CORES
 ARG NGINX_VER=1.31.10
-ARG OPENSSL_VERSION=4.1.0
+ARG OPENSSL_VERSION=4.1.1
 ARG MODSECURITY_VERSION=3.0.17
 ARG CRS_VERSION=4.31.0
 ARG NEXTCLOUD_PLUGIN_VERSION=1.8.1
@@ -178,7 +178,7 @@ RUN NB_CORES=${BUILD_CORES:-$(getconf _NPROCESSORS_CONF)} \
     && make install
 
 # Production stage
-FROM alpine:3.24
+FROM alpine:3.25
 
 # Re-declare build args for use in this stage (defaults do not carry across stages)
 ARG MODSECURITY_VERSION=3.0.17
