@@ -71,7 +71,7 @@ RUN git clone --depth=1 \
     https://github.com/owasp-modsecurity/ModSecurity-nginx.git \
     && cd ModSecurity-nginx \
     && wget -qO pr364.diff https://github.com/owasp-modsecurity/ModSecurity-nginx/pull/364.diff \
-    && git apply pr364.diff \
+    && git apply --include='src/*' pr364.diff \
     && cd ..
 
 WORKDIR /tmp/ngx_brotli/deps/brotli
